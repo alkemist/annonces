@@ -126,10 +126,9 @@ def analyze_messages(messages: list[ConversationMessage]) -> tuple[bool | None, 
                         inferred.add(subject)
             if not subjects:
                 message["subjects"] = [subject for subject in ("free", "certificat") if subject in inferred]
-            message["type"] = "answer" if answered else "politeness"
+            message["type"] = "answer" if answered else ""
             pending.difference_update(resolved)
         else:
-            message["type"] = "politeness"
             if message["sender"] == "me":
                 pending.clear()
                 asked.clear()
@@ -139,7 +138,6 @@ def analyze_messages(messages: list[ConversationMessage]) -> tuple[bool | None, 
 
 
 def answer_status(messages: list[ConversationMessage]) -> tuple[bool | None, bool | None]:
-    # need_answer, wait_answer
     if not messages:
         return None, None
 

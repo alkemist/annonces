@@ -187,6 +187,14 @@ STYLE = """
     border-bottom: 1px solid #999;
     width: 100%;
   }
+  .tabulator-row.social-housing-row,
+  .tabulator-row.social-housing-row .tabulator-cell {
+    background: #edf5ff !important;
+  }
+  .tabulator-row.social-housing-row:hover,
+  .tabulator-row.social-housing-row:hover .tabulator-cell {
+    background: #e0eeff !important;
+  }
   .tabulator-row.error-row,
   .tabulator-row.error-row .tabulator-cell {
     background: var(--error-bg) !important;
@@ -225,6 +233,7 @@ HIDDEN_URL_PREFIXES = [
 # Fonctions JavaScript partagées par toutes les tables, injectées une seule fois dans le document.
 SHARED_JS = r"""
 const HIDDEN_URL_PREFIXES = __HIDDEN_URL_PREFIXES__;
+const SOCIAL_HOUSING_SITES = new Set(['dynacite', 'semcoda', 'alfa3a', 'cdchabitat', 'bienveo']);
 
 function escapeHtml(value) {
   return String(value)
@@ -332,11 +341,12 @@ function wireTabGroups() {
 
 function makeRowFormatter(errorColumns) {
   return function (row) {
-    if (!errorColumns || !errorColumns.length) {
-      return;
-    }
     const data = row.getData();
-    const hasError = errorColumns.some(function (col) {
+    row.getElement().classList.toggle(
+      'social-housing-row',
+      SOCIAL_HOUSING_SITES.has(String(data.site ?? '').trim().toLowerCase())
+    );
+    const hasError = (errorColumns || []).some(function (col) {
       return String(data[col] ?? '').includes('❌');
     });
     row.getElement().classList.toggle('error-row', hasError);

@@ -22,6 +22,7 @@ if len(conversations) > 0:
           "wait_answer": conversation["wait_answer"]}
          for conversation in conversations]
     )
+
     df_conversations.to_csv("output/conversations.csv", index=False)
 
     messages = [
@@ -29,9 +30,11 @@ if len(conversations) > 0:
         for conversation in conversations
         for message in conversation["messages"]
     ]
+
     df_messages = pd.DataFrame(
         messages, columns=["conversation_id", "sender", "content", "order", "type", "subjects"]
     )
+
     df_messages.to_csv("output/messages.csv", index=False)
 
 # for code in codes:

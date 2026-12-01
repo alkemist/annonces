@@ -24,6 +24,8 @@ valeurs renseignées. Dans le tableau, les annonces restent regroupées par vill
 Les variantes de casse, d'accents, de séparateurs et d'abréviations « St » et
 « Ste » sont regroupées sous une même graphie présente dans les annonces.
 Les codes postaux différents, ou absents, restent distincts.
+Dans le rapport HTML, les annonces Dynacite, Semcoda, Alfa3a, CDC Habitat et
+Bienveo apparaissent sur un fond bleu clair pour identifier les bailleurs sociaux.
 
 Les trajets sont calculés par l'API
 [Géoplateforme IGN](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-itineraire/),
@@ -34,6 +36,13 @@ sociales et à loyer libre dans l'Ain avant application de `max_distance`.
 Les annonces des départements voisins ne sont donc pas incluses, même si elles
 respectent cette distance. Cette collecte n'est pas limitée aux 100 premières
 annonces et peut être longue, notamment à cause du calcul des distances routières.
+
+Bienveo (`bienveo`) recherche les appartements et maisons en location dans le
+rayon de 30 km proposé par le site autour du code postal configuré, y compris
+dans les départements voisins. Le filtre routier `max_distance` est appliqué
+ensuite ; l'élargir ne modifie pas le rayon de recherche Bienveo.
+Les loyers hors charges, charges et loyers charges comprises sont distingués
+lorsque le bailleur les renseigne ; les montants inconnus restent vides.
 
 Pour les locations Leboncoin sans loyer hors charges ni montant de charges
 détaillés, le prix affiché est utilisé comme loyer et loyer total, avec 0 en

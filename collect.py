@@ -18,12 +18,13 @@ from scrapper_dynacite import ScrapperDynacite
 from scrapper_semcoda import ScrapperSemcoda
 from scrapper_alfa3a import ScrapperAlfa3a
 from scrapper_cdchabitat import ScrapperCdcHabitat
+from scrapper_bienveo import ScrapperBienveo
 from utils import bool_or_none, clean_city, normalize_municipality, validate_base_location
 
 OUTPUT_DIR = Path(__file__).resolve().parent
 SEARCHES = [
     {"file_key": "neuville", "code_postal": "01400", "max_distance": 20, "base_location": (46.1546351,5.0019543)},
-    {"file_key": "tournus", "code_postal": "71700", "max_distance": 20, "base_location": (46.5679604,4.8612031)},
+    # {"file_key": "tournus", "code_postal": "71700", "max_distance": 20, "base_location": (46.5679604,4.8612031)},
 ]
 
 
@@ -41,6 +42,7 @@ def build_configs(code_postal: str) -> list[dict]:
         {"scrapper": ScrapperSemcoda, "code_postaux": {code_postal: code_postal}},
         {"scrapper": ScrapperAlfa3a, "code_postaux": {code_postal: code_postal}},
         {"scrapper": ScrapperCdcHabitat, "code_postaux": {code_postal: code_postal}},
+        {"scrapper": ScrapperBienveo, "code_postaux": {code_postal: code_postal}},
     ]
 
 TARGET_COLUMNS = [

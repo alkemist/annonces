@@ -39,7 +39,13 @@ class ScrapperLeboncoin(Scrapper):
         'a[href^="/messages/id/"], a[href^="https://www.leboncoin.fr/messages/id/"]'
     )
     _MESSAGES_ITEMS = (
-        '#mainContent ol > li [data-qa-id="message-bubble"]'
+        '#mainContent ol > li'
+    )
+    _MESSAGES_ITEMS_BUBBLE = (
+        'div.px-lg.pb-md > div.flex-row'
+    )
+    _MESSAGES_ITEMS_CONTENT = (
+        'div.text-left > div.max-w-full'
     )
 
     def __init__(self, annonce_type: str):
@@ -228,23 +234,39 @@ class ScrapperLeboncoin(Scrapper):
 
     def _read_conversation_messages(self) -> list[ConversationMessage]:
         messages: list[ConversationMessage] = []
-        for order, bubble in enumerate(self.page.locator(self._MESSAGES_ITEMS).all(), start=1):
-            container = bubble.locator("xpath=..")
-            classes = (container.get_attribute("class") or "").split()
-            if "justify-end" in classes and "justify-start" not in classes:
-                sender = "me"
-            elif "justify-start" in classes and "justify-end" not in classes:
-                sender = "author"
-            else:
-                raise RuntimeError(f"Impossible d'identifier l'expéditeur du message {order}.")
+        order = 1
+        print('-------------------')
+        print(self.page.locator(self._MESSAGES_ITEMS).count(), 'items')
 
-            messages.append({
-                "sender": sender,
-                "content": bubble.inner_text(),
-                "order": order,
-                "type": "politeness",
-                "subjects": [],
-            })
+        for item in self.page.locator(self._MESSAGES_ITEMS).all():
+            print('-----')
+            print(item.locator(self._MESSAGES_ITEMS_BUBBLE).count(), 'bubbles')
+
+            for bubble in item.locator(self._MESSAGES_ITEMS_BUBBLE).all():
+                print(bubble.locator(self._MESSAGES_ITEMS_CONTENT).count(), 'contents')
+
+                if bubble.locator(self._MESSAGES_ITEMS_CONTENT).count() > 0:
+                    classes = (bubble.get_attribute("class") or "").split()
+
+                    if "justify-end" in classes and "justify-start" not in classes:
+                        sender = "me"
+                    elif "justify-start" in classes and "justify-end" not in classes:
+                        sender = "author"
+                    else:
+                        raise RuntimeError(f"Impossible d'identifier l'expéditeur du message {order}.")
+
+                    content = bubble.locator(self._MESSAGES_ITEMS_CONTENT)
+                    print(content.inner_text())
+
+                    messages.append({
+                        "sender": sender,
+                        "content": content.inner_text(),
+                        "order": order,
+                        "type": "",
+                        "subjects": [],
+                    })
+                    order += 1
+
         return messages
 
     def scrap(self, el ) -> list[dict]:

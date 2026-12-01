@@ -4,3 +4,6 @@ __pycache__/
 .cache/
 public/
 profiles/
+output/conversations.csv
+output/messages.csv
+output/lapins_*.csv
