@@ -661,19 +661,20 @@ if __name__ == "__main__":
                 "groups": ["ville"],
                 "default_filters": {
                     "pieces": "> 2",
+                    "loyer_total": "< 900",
                 },
                 **config_shared,
             },
-            "Tournus": {
-                "path": "annonces_tournus.csv",
-                "groups": ["ville"],
-                "default_filters": {
-                    "loyer_total": "< 650",
-                    "pieces": "> 1",
-                    "type_annonceur": "Particulier",
-                },
-                **config_shared,
-            },
+            # "Tournus": {
+            #     "path": "annonces_tournus.csv",
+            #     "groups": ["ville"],
+            #     "default_filters": {
+            #         "loyer_total": "< 650",
+            #         "pieces": "> 1",
+            #         "type_annonceur": "Particulier",
+            #     },
+            #     **config_shared,
+            # },
         },
     }
 
